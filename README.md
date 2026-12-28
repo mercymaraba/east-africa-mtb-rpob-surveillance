@@ -1,47 +1,65 @@
 # Genomic Surveillance of *Mycobacterium tuberculosis* *rpoB* Variants and Molecular Diagnostic Blind Spots in East Africa
 
-A reproducible Python bioinformatics pipeline profiling *rpoB* mutation diversity, lineage distribution, and potential rapid molecular diagnostic blind spots across **1,080 *Mycobacterium tuberculosis* genomes** from **Kenya, Uganda, and Tanzania** using the curated [Afro-TB dataset](https://doi.org).
+A reproducible Python bioinformatics pipeline profiling *rpoB* mutation diversity, lineage distribution, and molecular diagnostic blind spots across **1,080 *Mycobacterium tuberculosis* genomes** from **Kenya, Uganda, and Tanzania** using the curated **Afro-TB dataset** (Springer Nature Figshare, DOI: `10.6084/m9.figshare.21803712`).
 
 ---
 
 ## Background & Clinical Relevance
-Frontline molecular diagnostics across East African tuberculosis reference laboratories—including **GeneXpert MTB/RIF Ultra** and line probe assays (LPAs)—infer rifampicin resistance by probing the **81-bp Rifampicin Resistance-Determining Region (RRDR)** of the *rpoB* gene (`NC_000962.3: 761080–761160`). 
+Frontline molecular diagnostics across East African tuberculosis reference laboratories—including **GeneXpert MTB/RIF Ultra** and line probe assays (LPAs)—infer rifampicin resistance by probing the **81-bp Rifampicin Resistance-Determining Region (RRDR)** of the *rpoB* gene (`NC_000962.3: 761082–761162`, spanning *M. tuberculosis* H37Rv codons `426–452`).
 
-However, resistance-conferring mutations located **outside the RRDR** or at **borderline codons** can produce false-negative or discordant results, delaying appropriate multidrug-resistant TB (MDR-TB) therapy. This project quantifies the regional balance between canonical RRDR variants, putative compensatory mutations, and standalone non-RRDR probe blind spots across East Africa.
+Two distinct mechanisms can drive diagnostic discordance in clinical practice:
+1. **Genotypic Probe Blind Spots (Outside RRDR):** High-confidence resistance mutations located upstream or downstream of the RRDR (such as `p.Val170Phe` at codon 170) evade RRDR-restricted molecular probes entirely.
+2. **Phenotypic Discordance / Borderline Mutations (Inside RRDR):** Disputed mutations at the RRDR margins (such as `p.Leu452Pro` at codon 452) are captured by RRDR probes but frequently test susceptible on standard phenotypic culture methods.
 
 ---
 
-## Dataset & Methodology
+## Dataset, Quality Control & Methodology
 1. **Cohort Filtering:** Master metadata (`0-StartHERE_Afro-TB.xlsx`, `n = 13,753` African genomes) was filtered to East African isolates from **Tanzania (`n = 550`)**, **Uganda (`n = 490`)**, and **Kenya (`n = 40`)**, totaling **1,080 genomes**.
-2. **Targeted *rpoB* Variant Extraction:** H37Rv-aligned, SnpEff-annotated VCF files (`AFRO_TB_ANNOTATION_VCF`) were parsed programmatically across the full *rpoB* coding locus (`NC_000962.3: 759807–763325`).
-3. **Synonymous Filtering:** Silent phylogenetic markers (such as the Lineage 4 marker `p.Ala1075Ala`) were removed to isolate protein-altering mutations.
-4. **Diagnostic Context Stratification:** Each protein-altering call was classified into one of three functional categories:
-   * **Inside RRDR (`761080–761160`):** Reliably detected by standard RRDR molecular probes.
-   * **Co-occurring Non-RRDR:** Secondary variants outside the RRDR occurring in isolates that *also* harbor a canonical RRDR mutation (consistent with secondary fitness compensation).
-   * **Solo Non-RRDR (Probe Blind Spot):** Variants in isolates carrying *no* canonical RRDR mutation, representing potential false-negative risks for RRDR-restricted assays.
+2. **Targeted *rpoB* Extraction:** H37Rv-aligned, SnpEff-annotated VCF files (`AFRO_TB_ANNOTATION_VCF`) were parsed across the full *rpoB* coding sequence (`NC_000962.3: 759807–763325`), yielding `1,309` raw variant calls across `717` samples (saved in `East_Africa_rpoB_All_Variants.csv`).
+3. **Functional & Quality-Control Filtering:**
+   * **Synonymous Filtering:** Excluded `976` silent phylogenetic calls (such as the Lineage 4 marker `p.Ala1075Ala`), leaving `333` non-synonymous calls across `280` samples.
+   * **Essential-Gene Artefact Removal:** Excluded `1` nonsense call (`ERR040123`, `p.Ser450*`, `POS 761155`) because premature truncation of the essential RNA polymerase β-subunit (*rpoB*) is biologically non-viable.
+   * **Read Depth & Mapping Quality Floor:** Applied `DP >= 10` and `MQ >= 30`, removing `23` low-depth missense calls (`DP = 1–9`) to retain **`309` high-confidence missense calls across `262` isolates** (`East_Africa_rpoB_Diagnostic_Context.csv`).
+4. **Diagnostic Stratification & Resistance Validation:** Each QC-passed missense call was classified relative to the 81-bp RRDR (`761082–761162`, codons `426–452`) and cross-referenced against Afro-TB's curated `Drug` resistance labels (`Sensitive`, `MDR`, `Other*`):
+   * **Inside RRDR (`761082–761162`):** Within the target window of standard RRDR molecular probes (canonical and borderline RRDR codons).
+   * **Co-occurring Non-RRDR:** Secondary variants outside the RRDR in isolates that *also* carry an RRDR mutation (consistent with secondary fitness compensation).
+   * **Solo Non-RRDR:** Variants in isolates carrying *no* RRDR mutation, validated against Afro-TB resistance classifications to separate true non-RRDR resistance from benign sub-lineage polymorphisms.
 
 ---
 
 ## Key Results
 
-Across **1,080 East African genomes**, **717** carried *rpoB* variants (`1,309` total calls), yielding **333 protein-altering *rpoB* mutations across 280 isolates**.
+### Summary by Country and Diagnostic Context (`n = 309` QC-Passed Missense Calls Across `262` Isolates)
 
-### Summary by Country and Diagnostic Context
-
-| Country | Genomes Analyzed | Inside RRDR | Co-occurring Non-RRDR (Compensatory) | Solo Non-RRDR (Blind Spot Risk) | Total Protein-Altering Calls |
+| Country | Genomes Analyzed | Inside RRDR (`761082–761162`) | Co-occurring Non-RRDR (Compensatory) | Solo Non-RRDR (Calls / Isolates) | Total QC-Passed Calls |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Uganda** | 490 | 141 | 17 | 5 | **163** |
-| **Tanzania** | 550 | 117 | 18 | 13 | **148** |
-| **Kenya** | 40 | 21 | 1 | 0 | **22** |
-| **Total** | **1,080** | **279 (83.8%)** | **36 (10.8%)** | **18 (5.4%)** | **333 (100%)** |
+| **Uganda** | 490 | 139 | 17 | 5 calls in 4 isolates | **161** |
+| **Tanzania** | 550 | 101 | 16 | 12 calls in 12 isolates | **129** |
+| **Kenya** | 40 | 19 | 0 | 0 calls in 0 isolates | **19** |
+| **Total** | **1,080** | **259 (83.8%)** | **33 (10.7%)** | **17 calls in 16 isolates (5.5%)** | **309 (100%)** |
 
 ### Major Findings
-* **Canonical RRDR Dominance (`83.8%`):** Mutations inside the RRDR were driven primarily by **`p.Ser450Leu`** (`n = 183`: Uganda `90`, Tanzania `85`, Kenya `8`), followed by **`p.His445Tyr`** (Tanzania `10`), **`p.Asp435Val`** (Uganda `10`), **`p.His445Asn`** (Uganda `7`), and **`p.His445Asp`** (Uganda `7`).
-* **Putative Compensatory Evolution (`10.8%`):** Non-RRDR variants such as **`p.Val534Ala`** (Tanzania, Lineage 3, `n = 7`), **`p.Glu481Ala`** (Tanzania, Lineage 4, `n = 6`), and **`p.Val496Met`** (Uganda, Lineage 3, `n = 6`) co-occurred exclusively with canonical RRDR mutations.
-* **Standalone Non-RRDR Probe Blind Spots (`5.4%`, 17 isolates):**
-  * **`ERR040132` (Uganda, Lineage 4):** Carried **`p.Val170Phe`** (`POS 760314`, alongside `p.Arg827Cys`) without any RRDR mutation—a WHO-recognized high-confidence rifampicin-resistance mutation located upstream of the RRDR that evades standard probe-based assays.
-  * **`ERR3077970` (Tanzania, Lineage 3):** Carried **`p.Leu452Pro`** (`POS 761161`), a borderline resistance mutation at the 3' boundary of the RRDR associated with discordant phenotypic/genotypic susceptibility results.
-  * **Lineage-Specific Clusters:** **`p.Asp634Gly`** (`n = 5`, Tanzania Lineage 4) and **`p.Ser61Leu`** (`n = 3`, Tanzania Lineage 4) were identified as standalone variants warranting phenotypic DST correlation.
+* **Genotypic vs. Phenotypic Failure Modes Inside the RRDR (`259/309`, 83.8%):** RRDR calls were dominated by **`p.Ser450Leu`** (`n = 166`: Uganda `89`, Tanzania `71`, Kenya `6`), **`p.His445Tyr`** (`n = 15`), and **`p.Asp435Val`** (`n = 11`). Additionally, one Tanzania Lineage 3 isolate (`ERR3077970`) carried **`p.Leu452Pro`** (`c.1355T>C`, `POS 761161`, codon 452) at the final codon of the RRDR—a recognized borderline resistance mutation captured by molecular probes but frequently missed by phenotypic culture testing.
+* **Putative Compensatory Evolution (`33/309`, 10.7%):** Non-RRDR variants including **`p.Val534Ala`** (Tanzania, Lineage 3, `n = 7`), **`p.Val496Met`** (Uganda, Lineage 3, `n = 6`), and **`p.Glu481Ala`** (Tanzania, Lineage 4, `n = 5`) co-occurred exclusively alongside RRDR mutations.
+* **Standalone Non-RRDR Variants (`17 calls in 16 isolates`, 5.5%) & Metadata Validation:**
+  * **Confirmed Non-RRDR MDR Blind Spot (`1/16` isolates):** **`ERR040132`** (Uganda, Lineage 4) carried **`p.Val170Phe`** (`c.508G>T`, `POS 760314`, alongside `p.Arg827Cys`, `c.2479C>T`) without any RRDR mutation and is classified as **`MDR`** in Afro-TB—confirming a genuine RRDR-probe blind spot invisible to standard RRDR-restricted assays.
+  * **Benign / Non-MDR Polymorphisms (`15/16` isolates):** Cross-referencing Afro-TB resistance labels confirmed that `14/16` solo non-RRDR isolates—including all carriers of **`p.Asp634Gly`** (`n = 5`, Tanzania L4), **`p.Ser61Leu`** (`n = 3`, Tanzania L4), **`p.Cys701Ser`** (`n = 2`, Tanzania L4), and **`p.Glu956Asp`** (`n = 2`, Uganda L4)—are classified as **`Sensitive`**, while `SRR12634557` (`p.Val113Ile`, Uganda L4) is classified as **`Other*`** (non-MDR resistance), distinguishing neutral sub-lineage polymorphisms from missed rifampicin resistance.
+
+---
+
+## Repository Files
+* `East_Africa_rpoB_Analysis.ipynb` — Complete reproducible Google Colab / Jupyter analysis notebook.
+* `East_Africa_rpoB_All_Variants.csv` — Full pre-filtered dataset (`1,309` *rpoB* calls across `717` East African samples, including synonymous calls and QC metrics `DP`/`MQ`).
+* `East_Africa_rpoB_Diagnostic_Context.csv` — Final QC-passed missense dataset (`309` calls across `262` isolates) annotated with `Nucleotide_Change`, `In_RRDR`, `Mutation_Context`, and Afro-TB `Drug` resistance status.
+* `East_Africa_rpoB_Summary_Panels.png` — Two-panel summary of diagnostic classification and lineage distribution.
+* `East_Africa_rpoB_Top10_Chart.png` — Top 10 QC-passed *rpoB* missense mutations by country.
+
+---
+
+## Limitations & Scope
+* **Small Kenyan Sample Size:** Kenya contributed `40` genomes (`19` QC-passed missense calls) compared to `550` from Tanzania and `490` from Uganda; Kenyan counts are descriptive and cannot support standalone national prevalence estimates.
+* **Metadata-Derived Resistance Labels:** Resistance classifications (`Sensitive`, `MDR`, `Other*`) rely on Afro-TB's curated resistance annotations rather than raw minimum inhibitory concentration (MIC) values.
+* **Dataset Cutoff:** Afro-TB compiles public sequence archives up to its 2023 publication and reflects historical surveillance cohorts.
 
 ---
 
@@ -50,9 +68,8 @@ Across **1,080 East African genomes**, **717** carried *rpoB* variants (`1,309` 
 ### Diagnostic Classification & Lineage Distribution
 ![East Africa rpoB Summary Panels](./East_Africa_rpoB_Summary_Panels.png)
 
-
-### Top 10 Non-Synonymous *rpoB* Mutations by Country
-![Top 10 Non-Synonymous rpoB Mutations](East_Africa_rpoB_Top10_Chart.png)
+### Top 10 QC-Passed *rpoB* Missense Mutations by Country
+![Top 10 Non-Synonymous rpoB Mutations](./East_Africa_rpoB_Top10_Chart.png)
 
 ---
 
@@ -60,13 +77,13 @@ Across **1,080 East African genomes**, **717** carried *rpoB* variants (`1,309` 
 
 1. Clone this repository and install dependencies:
    ```bash
-   git clone https://github.com<your-username>/east-africa-mtb-rpob-surveillance.git
+   git clone https://github.com
    cd east-africa-mtb-rpob-surveillance
    pip install -r requirements.txt
    ```
-2. Open `notebooks/East_Africa_rpoB_Analysis.ipynb` in Google Colab or Jupyter Notebook. The notebook automatically queries the Figshare v2 API (`article 21803712`), extracts the East African subset without unpacking the full 13,753-genome VCF archive to permanent storage, and regenerates all summary tables and figures.
+2. Open `./East_Africa_rpoB_Analysis.ipynb` in Google Colab or Jupyter Notebook. The notebook queries the Figshare v2 API (`article 21803712`), extracts the East African subset directly from the archive without unpacking all 13,753 VCFs to permanent storage, and regenerates all summary tables and figures.
 
 ---
 
 ## Data Source & Citation
-Laamarti, M., El Fathi Alaoui, Y., El Fermi, R., Daoud, R., & El Allali, A. (2023). *Afro-TB dataset as a large scale genomic data of Mycobacterium tuberculosis in Africa*. Scientific Data / Figshare. https://doi.org
+Laamarti, M., El Fathi Alaoui, Y., El Fermi, R., Daoud, R., & El Allali, A. (2023). *Afro-TB dataset as a large scale genomic data of Mycobacterium tuberculosis in Africa*. Scientific Data / Figshare. DOI: `10.6084/m9.figshare.21803712`
