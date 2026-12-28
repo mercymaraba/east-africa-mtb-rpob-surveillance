@@ -48,10 +48,10 @@ Across **1,080 East African genomes**, **717** carried *rpoB* variants (`1,309` 
 ## Visualizations
 
 ### Diagnostic Classification & Lineage Distribution
-![East Africa rpoB Summary Panels](figures/East_Africa_rpoB_Summary_Panels.png)
+![East Africa rpoB Summary Panels](East_Africa_rpoB_Summary_Panels.png)
 
 ### Top 10 Non-Synonymous *rpoB* Mutations by Country
-![Top 10 Non-Synonymous rpoB Mutations](figures/East_Africa_rpoB_Top10_Chart.png)
+![Top 10 Non-Synonymous rpoB Mutations](East_Africa_rpoB_Top10_Chart.png)
 
 ---
 
