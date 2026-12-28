@@ -1,0 +1,6 @@
+# Ignore large raw archives and temporary checkpoints
+*.zip
+*.vcf
+*.vcf.gz
+.ipynb_checkpoints/
+__pycache__/
