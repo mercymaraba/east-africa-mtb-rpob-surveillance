@@ -39,7 +39,7 @@ Two distinct mechanisms can drive diagnostic discordance in clinical practice:
 | **Total** | **1,080** | **259 (83.8%)** | **33 (10.7%)** | **17 calls in 16 isolates (5.5%)** | **309 (100%)** |
 
 ### Major Findings
-* **Genotypic vs. Phenotypic Failure Modes Inside the RRDR (`259/309`, 83.8%):** RRDR calls were dominated by **`p.Ser450Leu`** (`n = 167`), **`p.Asp435Val`** (`n = 17`), and **`p.His445Tyr`** (`n = 14`). Additionally, one Tanzania Lineage 3 isolate (`ERR3077970`) carried **`p.Leu452Pro`** (`c.1355T>C`, `POS 761161`, codon 452) at the final codon of the RRDR—a recognized borderline resistance mutation captured by molecular probes but frequently missed by phenotypic culture testing.
+* **Genotypic vs. Phenotypic Failure Modes Inside the RRDR (`259/309`, 83.8%):** RRDR calls were dominated by **`p.Ser450Leu`** (`n = 167`), **`p.Asp435Val`** (`n = 17`), and **`p.His445Tyr`** (`n = 14`). Additionally, one Tanzania Lineage 3 isolate (`ERR3077970`) carried **`p.Leu452Pro`** (`c.1355T>C`, `POS 761161`, codon 452) at the final codon of the RRDR. p.Leu452Pro is a recognized borderline resistance mutation that is captured by molecular probes but frequently tests susceptible on phenotypic culture; in this cohort, however, the isolate is classified MDR, so genotype and phenotype agreed.
 
 * **Putative Compensatory Evolution (`33/309`, 10.7%):** Non-RRDR variants including **`p.Val534Ala`** (Tanzania, Lineage 3, `n = 7`), **`p.Val496Met`** (Uganda, Lineage 3, `n = 6`), and **`p.Glu481Ala`** (Tanzania, Lineage 4, `n = 5`) co-occurred exclusively alongside RRDR mutations.
 * **Standalone Non-RRDR Variants (`17 calls in 16 isolates`, 5.5%) & Metadata Validation:**
@@ -77,7 +77,6 @@ Two distinct mechanisms can drive diagnostic discordance in clinical practice:
 ## Reproducibility & Usage
 
 1. Clone this repository and install dependencies:
-   ## Reproducibility & Usage
 
    ```bash
    git clone https://github.com/mercymaraba/east-africa-mtb-rpob-surveillance.git
