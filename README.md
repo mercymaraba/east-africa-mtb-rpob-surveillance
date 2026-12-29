@@ -77,12 +77,13 @@ Two distinct mechanisms can drive diagnostic discordance in clinical practice:
 ## Reproducibility & Usage
 
 1. Clone this repository and install dependencies:
-   1. Clone this repository using the GitHub CLI (or download the repository ZIP) and install dependencies:
+   ## Reproducibility & Usage
+
    ```bash
-   gh repo clone mercymaraba/east-africa-mtb-rpob-surveillance
+   git clone https://github.com/mercymaraba/east-africa-mtb-rpob-surveillance.git
    cd east-africa-mtb-rpob-surveillance
    pip install -r requirements.txt
-
+   ```
    
 2. Open `./East_Africa_rpoB_Analysis.ipynb` in Google Colab or Jupyter Notebook. The notebook queries the Figshare v2 API (`article 21803712`), extracts the East African subset directly from the archive without unpacking all 13,753 VCFs to permanent storage, and regenerates all summary tables and figures.
 
