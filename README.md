@@ -39,7 +39,8 @@ Two distinct mechanisms can drive diagnostic discordance in clinical practice:
 | **Total** | **1,080** | **259 (83.8%)** | **33 (10.7%)** | **17 calls in 16 isolates (5.5%)** | **309 (100%)** |
 
 ### Major Findings
-* **Genotypic vs. Phenotypic Failure Modes Inside the RRDR (`259/309`, 83.8%):** RRDR calls were dominated by **`p.Ser450Leu`** (`n = 166`: Uganda `89`, Tanzania `71`, Kenya `6`), **`p.His445Tyr`** (`n = 15`), and **`p.Asp435Val`** (`n = 11`). Additionally, one Tanzania Lineage 3 isolate (`ERR3077970`) carried **`p.Leu452Pro`** (`c.1355T>C`, `POS 761161`, codon 452) at the final codon of the RRDR—a recognized borderline resistance mutation captured by molecular probes but frequently missed by phenotypic culture testing.
+* **Genotypic vs. Phenotypic Failure Modes Inside the RRDR (`259/309`, 83.8%):** RRDR calls were dominated by **`p.Ser450Leu`** (`n = 167`), **`p.Asp435Val`** (`n = 17`), and **`p.His445Tyr`** (`n = 14`). Additionally, one Tanzania Lineage 3 isolate (`ERR3077970`) carried **`p.Leu452Pro`** (`c.1355T>C`, `POS 761161`, codon 452) at the final codon of the RRDR—a recognized borderline resistance mutation captured by molecular probes but frequently missed by phenotypic culture testing.
+
 * **Putative Compensatory Evolution (`33/309`, 10.7%):** Non-RRDR variants including **`p.Val534Ala`** (Tanzania, Lineage 3, `n = 7`), **`p.Val496Met`** (Uganda, Lineage 3, `n = 6`), and **`p.Glu481Ala`** (Tanzania, Lineage 4, `n = 5`) co-occurred exclusively alongside RRDR mutations.
 * **Standalone Non-RRDR Variants (`17 calls in 16 isolates`, 5.5%) & Metadata Validation:**
   * **Confirmed Non-RRDR MDR Blind Spot (`1/16` isolates):** **`ERR040132`** (Uganda, Lineage 4) carried **`p.Val170Phe`** (`c.508G>T`, `POS 760314`, alongside `p.Arg827Cys`, `c.2479C>T`) without any RRDR mutation and is classified as **`MDR`** in Afro-TB—confirming a genuine RRDR-probe blind spot invisible to standard RRDR-restricted assays.
@@ -76,11 +77,13 @@ Two distinct mechanisms can drive diagnostic discordance in clinical practice:
 ## Reproducibility & Usage
 
 1. Clone this repository and install dependencies:
+   1. Clone this repository using the GitHub CLI (or download the repository ZIP) and install dependencies:
    ```bash
-   git clone https://github.com
+   gh repo clone mercymaraba/east-africa-mtb-rpob-surveillance
    cd east-africa-mtb-rpob-surveillance
    pip install -r requirements.txt
-   ```
+
+   
 2. Open `./East_Africa_rpoB_Analysis.ipynb` in Google Colab or Jupyter Notebook. The notebook queries the Figshare v2 API (`article 21803712`), extracts the East African subset directly from the archive without unpacking all 13,753 VCFs to permanent storage, and regenerates all summary tables and figures.
 
 ---
